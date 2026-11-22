@@ -3,23 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <title>Registrar Matrícula - SISGA</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 400px; margin: 0 auto; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        .error { color: red; font-size: 12px; display: block; margin-top: 3px; }
+        .error-box { color: red; background-color: #ffe6e6; border: 1px solid red; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+        button { margin-top: 15px; padding: 10px; background-color: #1565C0; color: white; border: none; cursor: pointer; width: 100%; }
+    </style>
 </head>
 <body>
 <h1 style="text-align:center;">Registrar Matrícula</h1>
+
+<!-- Error de regla de negocio (si existe) -->
+<div th:if="${error}" class="error-box" th:text="${error}"></div>
+
 <form th:action="@{/matriculas/guardar}" th:object="${matriculaDTO}" method="post" style="max-width: 400px; margin: 0 auto;">
     <label>ID Estudiante:</label>
-    <input type="number" th:field="*{idEstudiante}" required><br><br>
+    <input type="number" th:field="*{idEstudiante}">
+    <span class="error" th:if="${#fields.hasErrors('idEstudiante')}" th:errors="*{idEstudiante}"></span>
+
     <label>ID Asignatura:</label>
-    <input type="number" th:field="*{idAsignatura}" required><br><br>
+    <input type="number" th:field="*{idAsignatura}">
+    <span class="error" th:if="${#fields.hasErrors('idAsignatura')}" th:errors="*{idAsignatura}"></span>
+
     <label>Periodo:</label>
-    <input type="text" th:field="*{periodo}" placeholder="Ej: 2026-1" required><br><br>
+    <input type="text" th:field="*{periodo}" placeholder="Ej: 2026-1">
+    <span class="error" th:if="${#fields.hasErrors('periodo')}" th:errors="*{periodo}"></span>
+
     <label>Fecha Matrícula:</label>
-    <input type="date" th:field="*{fechaMatricula}" required><br><br>
+    <input type="date" th:field="*{fechaMatricula}">
+    <span class="error" th:if="${#fields.hasErrors('fechaMatricula')}" th:errors="*{fechaMatricula}"></span>
+
     <label>Estado:</label>
     <select th:field="*{estado}">
         <option value="activa">Activa</option>
         <option value="cancelada">Cancelada</option>
-    </select><br><br>
+    </select>
+    <span class="error" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></span>
+
     <button type="submit">Guardar Matrícula</button>
 </form>
 <div style="text-align:center; margin-top: 20px;">
