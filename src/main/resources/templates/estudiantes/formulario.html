@@ -6,33 +6,40 @@
     <style>
         body { font-family: Arial, sans-serif; margin: 20px; }
         form { max-width: 400px; margin: 0 auto; }
-        label { display: block; margin-top: 10px; }
-        input, select { width: 100%; padding: 8px; margin-top: 5px; }
-        button { margin-top: 15px; padding: 10px; background-color: #1565C0; color: white; border: none; cursor: pointer; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        .error { color: red; font-size: 12px; display: block; margin-top: 3px; }
+        .error-box { color: red; background-color: #ffe6e6; border: 1px solid red; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+        button { margin-top: 15px; padding: 10px; background-color: #1565C0; color: white; border: none; cursor: pointer; width: 100%; }
     </style>
 </head>
 <body>
 <h1 style="text-align:center;">Registrar Estudiante</h1>
 
-<form th:action="@{/estudiantes/guardar}" th:object="${estudianteDTO}" method="post">
+<div th:if="${error}" class="error-box" th:text="${error}"></div>
+
+<form th:action="@{/estudiantes/guardar}" th:object="${estudianteDTO}" method="post" style="max-width: 400px; margin: 0 auto;">
     <label>ID Usuario:</label>
-    <input type="number" th:field="*{idUsuario}" required>
+    <input type="number" th:field="*{idUsuario}">
+    <span class="error" th:if="${#fields.hasErrors('idUsuario')}" th:errors="*{idUsuario}"></span>
 
     <label>Código Estudiante:</label>
-    <input type="text" th:field="*{codigoEstudiante}" required>
+    <input type="text" th:field="*{codigoEstudiante}" placeholder="Ej: EST-123">
+    <span class="error" th:if="${#fields.hasErrors('codigoEstudiante')}" th:errors="*{codigoEstudiante}"></span>
 
     <label>Fecha Ingreso:</label>
-    <input type="date" th:field="*{fechaIngreso}" required>
+    <input type="date" th:field="*{fechaIngreso}">
+    <span class="error" th:if="${#fields.hasErrors('fechaIngreso')}" th:errors="*{fechaIngreso}"></span>
 
     <label>Estado:</label>
     <select th:field="*{estado}">
         <option value="activo">Activo</option>
         <option value="inactivo">Inactivo</option>
     </select>
+    <span class="error" th:if="${#fields.hasErrors('estado')}" th:errors="*{estado}"></span>
 
     <button type="submit">Guardar Estudiante</button>
 </form>
-
 <div style="text-align:center; margin-top: 20px;">
     <a th:href="@{/estudiantes}">Volver a la lista</a>
 </div>

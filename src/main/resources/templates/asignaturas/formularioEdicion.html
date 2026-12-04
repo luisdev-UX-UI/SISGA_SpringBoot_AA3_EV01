@@ -3,20 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <title>Editar Asignatura - SISGA</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 400px; margin: 0 auto; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+        .error { color: red; font-size: 12px; display: block; margin-top: 3px; }
+        .error-box { color: red; background-color: #ffe6e6; border: 1px solid red; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+        button { margin-top: 15px; padding: 10px; background-color: #1565C0; color: white; border: none; cursor: pointer; width: 100%; }
+    </style>
 </head>
 <body>
 <h1 style="text-align:center;">Editar Asignatura</h1>
+
+<div th:if="${error}" class="error-box" th:text="${error}"></div>
+
 <form th:action="@{/asignaturas/actualizar/{id}(id=${idAsignatura})}" th:object="${asignaturaDTO}" method="post" style="max-width: 400px; margin: 0 auto;">
     <label>ID Docente:</label>
-    <input type="number" th:field="*{idDocente}" required><br><br>
+    <input type="number" th:field="*{idDocente}">
+    <span class="error" th:if="${#fields.hasErrors('idDocente')}" th:errors="*{idDocente}"></span>
+
     <label>Código Asignatura:</label>
-    <input type="text" th:field="*{codigoAsignatura}" required><br><br>
+    <input type="text" th:field="*{codigoAsignatura}" placeholder="Ej: MAT101">
+    <span class="error" th:if="${#fields.hasErrors('codigoAsignatura')}" th:errors="*{codigoAsignatura}"></span>
+
     <label>Nombre:</label>
-    <input type="text" th:field="*{nombre}" required><br><br>
+    <input type="text" th:field="*{nombre}">
+    <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+
     <label>Créditos:</label>
-    <input type="number" th:field="*{creditos}"><br><br>
+    <input type="number" th:field="*{creditos}">
+    <span class="error" th:if="${#fields.hasErrors('creditos')}" th:errors="*{creditos}"></span>
+
     <label>Descripción:</label>
-    <textarea th:field="*{descripcion}" rows="3" cols="30"></textarea><br><br>
+    <textarea th:field="*{descripcion}" rows="3"></textarea>
+    <span class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+
     <button type="submit">Actualizar Asignatura</button>
 </form>
 <div style="text-align:center; margin-top: 20px;">

@@ -3,18 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <title>Registrar Docente - SISGA</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    form { max-width: 400px; margin: 0 auto; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
+    .error { color: red; font-size: 12px; display: block; margin-top: 3px; }
+    .error-box { color: red; background-color: #ffe6e6; border: 1px solid red; padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+    button { margin-top: 15px; padding: 10px; background-color: #1565C0; color: white; border: none; cursor: pointer; width: 100%; }
+  </style>
 </head>
 <body>
 <h1 style="text-align:center;">Registrar Docente</h1>
+
+<div th:if="${error}" class="error-box" th:text="${error}"></div>
+
 <form th:action="@{/docentes/guardar}" th:object="${docenteDTO}" method="post" style="max-width: 400px; margin: 0 auto;">
   <label>ID Usuario:</label>
-  <input type="number" th:field="*{idUsuario}" required><br><br>
+  <input type="number" th:field="*{idUsuario}">
+  <span class="error" th:if="${#fields.hasErrors('idUsuario')}" th:errors="*{idUsuario}"></span>
+
   <label>Código Docente:</label>
-  <input type="text" th:field="*{codigoDocente}" required><br><br>
+  <input type="text" th:field="*{codigoDocente}" placeholder="Ej: DOC-123">
+  <span class="error" th:if="${#fields.hasErrors('codigoDocente')}" th:errors="*{codigoDocente}"></span>
+
   <label>Especialidad:</label>
-  <input type="text" th:field="*{especialidad}"><br><br>
+  <input type="text" th:field="*{especialidad}">
+  <span class="error" th:if="${#fields.hasErrors('especialidad')}" th:errors="*{especialidad}"></span>
+
   <label>Fecha Contratación:</label>
-  <input type="date" th:field="*{fechaContratacion}" required><br><br>
+  <input type="date" th:field="*{fechaContratacion}">
+  <span class="error" th:if="${#fields.hasErrors('fechaContratacion')}" th:errors="*{fechaContratacion}"></span>
+
   <button type="submit">Guardar Docente</button>
 </form>
 <div style="text-align:center; margin-top: 20px;">

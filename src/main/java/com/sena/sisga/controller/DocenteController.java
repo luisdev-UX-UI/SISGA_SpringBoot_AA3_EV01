@@ -3,13 +3,19 @@ package com.sena.sisga.controller;
 import com.sena.sisga.dto.DocenteDTO;
 import com.sena.sisga.model.Docente;
 import com.sena.sisga.repository.DocenteRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controlador para el módulo de Docentes.
+ * Incluye validación de formularios con @Valid y BindingResult.
+ */
 @Controller
 @RequestMapping("/docentes")
 public class DocenteController {
@@ -31,8 +37,17 @@ public class DocenteController {
     }
 
     @PostMapping("/guardar")
-    public String guardar(@ModelAttribute DocenteDTO dto) {
-        Docente doc = new Docente(dto.getIdUsuario(), dto.getCodigoDocente(), dto.getEspecialidad(), dto.getFechaContratacion());
+    public String guardar(@Valid @ModelAttribute DocenteDTO dto, BindingResult result, Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("docenteDTO", dto);
+            return "docentes/formulario";
+        }
+        Docente doc = new Docente(
+                dto.getIdUsuario(),
+                dto.getCodigoDocente(),
+                dto.getEspecialidad(),
+                dto.getFechaContratacion()
+        );
         docenteRepository.save(doc);
         return "redirect:/docentes";
     }
@@ -52,7 +67,15 @@ public class DocenteController {
     }
 
     @PostMapping("/actualizar/{id}")
-    public String actualizar(@PathVariable int id, @ModelAttribute DocenteDTO dto) {
+    public String actualizar(@PathVariable int id,
+                             @Valid @ModelAttribute DocenteDTO dto,
+                             BindingResult result,
+                             Model model) {
+        if (result.hasErrors()) {
+            model.addAttribute("idDocente", id);
+            model.addAttribute("docenteDTO", dto);
+            return "docentes/formularioEdicion";
+        }
         Docente doc = docenteRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Docente no encontrado: " + id));
         doc.setIdUsuario(dto.getIdUsuario());
