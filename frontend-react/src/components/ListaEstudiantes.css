@@ -1,0 +1,86 @@
+.lista-estudiantes { width: 100%; }
+
+.lista-estudiantes .header-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.lista-estudiantes h3 { margin: 0; color: #1565C0; }
+
+.lista-estudiantes .btn-nueva {
+    background-color: #1565C0;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tabla-contenedor { width: 100%; }
+
+.lista-estudiantes table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lista-estudiantes th, .lista-estudiantes td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    color: #212121;
+    text-align: left;
+}
+
+.lista-estudiantes th {
+    background-color: #1565C0;
+    color: white;
+}
+
+.lista-estudiantes .btn-editar {
+    background-color: #ffc107; color: black; border: none;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-right: 5px;
+}
+
+.lista-estudiantes .btn-eliminar {
+    background-color: #dc3545; color: white; border: none;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    .lista-estudiantes thead { display: none; }
+    .lista-estudiantes tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 10px;
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .lista-estudiantes td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border: none;
+        border-bottom: 1px solid #eee;
+        text-align: right;
+    }
+    .lista-estudiantes td:last-child {
+        border-bottom: none;
+        justify-content: center;
+        padding-top: 15px;
+    }
+    .lista-estudiantes td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+        text-align: left;
+        margin-right: 15px;
+    }
+    .lista-estudiantes td > * { text-align: right; }
+}

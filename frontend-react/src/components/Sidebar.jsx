@@ -39,6 +39,21 @@ const Sidebar = () => {
                             📊 Reportes
                         </Link>
                     </li>
+                    <li>
+                        <Link to="/asignaturas" className={`sidebar-link ${isActive('/asignaturas')}`}>
+                         📚 Asignaturas
+                        </Link>
+                    </li>
+                    <li>
+                        <Link to="/docentes" className={`sidebar-link ${isActive('/docentes')}`}>
+                         👨‍🏫 Docentes
+                        </Link>
+                    </li>
+                    <li>
+                         <Link to="/estudiantes" className={`sidebar-link ${isActive('/estudiantes')}`}>
+                         👨‍🎓 Estudiantes
+                        </Link>
+                    </li>
                 </ul>
             </nav>
         </aside>
