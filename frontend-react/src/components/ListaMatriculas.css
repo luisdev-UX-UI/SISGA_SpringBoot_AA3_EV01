@@ -1,0 +1,104 @@
+.lista-matriculas { width: 100%; }
+
+.lista-matriculas .header-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.lista-matriculas h3 { margin: 0; color: #1565C0; }
+
+.lista-matriculas .btn-nueva {
+    background-color: #1565C0;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Contenedor normal para PC */
+.tabla-contenedor {
+    width: 100%;
+}
+
+.lista-matriculas table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lista-matriculas th, .lista-matriculas td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    color: #212121;
+    text-align: left;
+}
+
+.lista-matriculas th {
+    background-color: #1565C0;
+    color: white;
+}
+
+.lista-matriculas .btn-editar {
+    background-color: #ffc107; color: black; border: none;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-right: 5px;
+}
+
+.lista-matriculas .btn-eliminar {
+    background-color: #dc3545; color: white; border: none;
+    padding: 5px 10px; border-radius: 4px; cursor: pointer;
+}
+
+/* --- DISEÑO RESPONSIVE PARA MÓVILES (Tarjetas) --- */
+@media screen and (max-width: 768px) {
+    /* Ocultamos la cabecera de la tabla */
+    .lista-matriculas thead {
+        display: none;
+    }
+
+    /* Cada fila se convierte en una tarjeta */
+    .lista-matriculas tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 10px;
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    /* Cada celda se comporta como un bloque con etiqueta */
+    .lista-matriculas td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border: none;
+        border-bottom: 1px solid #eee;
+        text-align: right;
+    }
+
+    .lista-matriculas td:last-child {
+        border-bottom: none;
+        justify-content: center; /* Centrar botones en la tarjeta */
+        padding-top: 15px;
+    }
+
+    /* Aquí inyectamos la etiqueta de la columna a la izquierda */
+    .lista-matriculas td::before {
+        content: attr(data-label); /* Lee el atributo 'data-label' del HTML */
+        font-weight: bold;
+        color: #555;
+        text-align: left;
+        margin-right: 15px;
+    }
+
+    /* Ajuste para que el texto largo no rompa la tarjeta */
+    .lista-matriculas td > * {
+        text-align: right;
+    }
+}

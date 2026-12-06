@@ -1,0 +1,27 @@
+.navbar {
+    display: flex;
+    justify-content: center;
+    background-color: #0D47A1; /* Un tono más oscuro que el header */
+    padding: 10px 0;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #1565C0;
+}
+
+.nav-link.active {
+    background-color: #1565C0;
+    text-decoration: underline;
+}

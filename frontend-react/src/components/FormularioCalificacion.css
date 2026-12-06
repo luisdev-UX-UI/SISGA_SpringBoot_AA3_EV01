@@ -1,0 +1,76 @@
+.formulario-calificacion {
+    max-width: 400px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #D0D0D0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.formulario-calificacion h3 {
+    text-align: center;
+    color: #1565C0;
+    margin-bottom: 20px;
+}
+
+.formulario-calificacion label {
+    display: block;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 5px;
+}
+
+.formulario-calificacion input,
+.formulario-calificacion select {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    color: #212121;
+    border: 1px solid #CCCCCC;
+    border-radius: 4px;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.formulario-calificacion input:-webkit-autofill,
+.formulario-calificacion input:-webkit-autofill:hover, 
+.formulario-calificacion input:-webkit-autofill:focus, 
+.formulario-calificacion input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px white inset !important;
+    -webkit-text-fill-color: #212121 !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.formulario-calificacion .error {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-top: 3px;
+}
+
+.formulario-calificacion button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.formulario-calificacion .btn-guardar {
+    background-color: #1565C0;
+}
+.formulario-calificacion .btn-guardar:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.formulario-calificacion .btn-volver {
+    background-color: #6c757d;
+}

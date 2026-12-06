@@ -1,0 +1,55 @@
+.layout-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+}
+
+.layout-header {
+    background-color: #1565C0;
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.layout-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.layout-body {
+    display: flex;
+    flex: 1; /* Ocupa el espacio restante */
+}
+
+.layout-main {
+    flex: 1;
+    padding: 20px;
+    background-color: #f4f4f9;
+    overflow-y: auto;
+}
+
+.layout-main h2 {
+    text-align: center;
+    color: #1565C0;
+    margin-top: 0;
+}
+
+.layout-footer {
+    text-align: center;
+    padding: 10px;
+    color: #666;
+    font-size: 12px;
+    background-color: #e0e0e0;
+}
+
+/* Responsive: en móviles, el body se apila verticalmente */
+@media screen and (max-width: 768px) {
+    .layout-body {
+        flex-direction: column;
+    }
+    .layout-main {
+        padding: 10px;
+    }
+}

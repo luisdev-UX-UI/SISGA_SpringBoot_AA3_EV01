@@ -1,0 +1,80 @@
+.sidebar {
+    width: 220px;
+    background-color: #0D47A1;
+    color: white;
+    min-height: calc(100vh - 60px); /* Resta la altura del header */
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    margin-bottom: 5px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #E3F2FD;
+    text-decoration: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    transition: background-color 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-link:hover {
+    background-color: #1565C0;
+    color: white;
+}
+
+.sidebar-link.active {
+    background-color: #1565C0;
+    color: white;
+    border-left: 4px solid #FF6F00; /* Naranja del SISGA */
+    font-weight: bold;
+}
+
+/* Responsive: en móviles, el sidebar se oculta o se convierte en un menú horizontal */
+/* --- DISEÑO RESPONSIVE PARA MÓVILES --- */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        background-color: #0D47A1;
+    }
+    
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap; /* Permite que los items se envuelvan en varias líneas */
+        justify-content: center; /* Centra los items */
+        padding: 5px;
+        gap: 5px; /* Espacio entre items */
+    }
+    
+    .sidebar li {
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-link {
+        padding: 8px 12px;
+        font-size: 14px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        border-radius: 4px; /* Bordes redondeados para que se vea como botón */
+        background-color: rgba(255, 255, 255, 0.1); /* Fondo sutil para cada item */
+    }
+    
+    .sidebar-link.active {
+        border-left: none;
+        border-bottom: 3px solid #FF6F00;
+        background-color: #1565C0; /* Fondo más claro para el activo */
+    }
+}
